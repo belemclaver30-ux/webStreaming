@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claver Live Streaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00e0ff;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero p {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            animation: fadeInUp 2s ease;
+        }
+
+        .btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #00e0ff;
+            color: black;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #00e0ff;
+        }
+
+        .stream-section {
+            padding: 100px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .video-container {
+            width: 90%;
+            max-width: 900px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0,0,0,0.7);
+            animation: fadeIn 2s ease;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        @keyframes fadeInDown {
+            from {opacity:0; transform: translateY(-50px);} 
+            to {opacity:1; transform: translateY(0);} 
+        }
+
+        @keyframes fadeInUp {
+            from {opacity:0; transform: translateY(50px);} 
+            to {opacity:1; transform: translateY(0);} 
+        }
+
+        @keyframes fadeIn {
+            from {opacity:0;} 
+            to {opacity:1;} 
+        }
+
+        @media(max-width:768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CLAVER LIVE</h1>
+    <nav>
+        <a href="#">Accueil</a>
+        <a href="#stream">Live</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Plateforme Professionnelle de Streaming</h2>
+    <p>Diffusez vos événements en direct avec qualité et performance.</p>
+    <button class="btn" onclick="scrollToStream()">Regarder le Live</button>
+</section>
+
+<section class="stream-section" id="stream">
+    <h2 style="margin-bottom:30px;">🔴 Live en cours</h2>
+    <div class="video-container">
+        <!-- Remplace le src par ton lien HLS (.m3u8) -->
+        <video id="video" controls autoplay muted>
+            <source src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" type="application/x-mpegURL">
+            Votre navigateur ne supporte pas la lecture vidéo.
+        </video>
+    </div>
+</section>
+
+<footer>
+    © 2026 Claver Live Streaming | Tous droits réservés
+</footer>
+
+<script>
+    function scrollToStream() {
+        document.getElementById("stream").scrollIntoView({behavior:"smooth"});
+    }
+
+    window.addEventListener("scroll", function() {
+        const header = document.querySelector("header");
+        header.style.background = window.scrollY > 50 ? "rgba(0,0,0,0.9)" : "rgba(0,0,0,0.6)";
+    });
+</script>
+
+</body>
+</html>
